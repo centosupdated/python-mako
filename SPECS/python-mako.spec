@@ -16,7 +16,7 @@
 
 Name: python-mako
 Version: 1.0.6
-Release: 13%{?dist}
+Release: 14%{?dist}
 BuildArch: noarch
 
 # Mostly MIT, but _ast_util.py is Python licensed.
@@ -26,6 +26,9 @@ Group: Development/Languages
 Summary: Mako template library for Python
 URL: http://www.makotemplates.org/
 Source0: https://bitbucket.org/zzzeek/mako/get/rel_%(echo %{version} | sed "s/\./_/g").tar.bz2
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2133606
+Patch0:  python-mako-1.0.6-CVE-2022-40023.patch
 
 %if %{with python2}
 BuildRequires: python2-devel
@@ -130,7 +133,7 @@ This package contains the mako module built for use with python3.
 %endif #{with python3}
 
 %prep
-%autosetup -n zzzeek-mako-8e83c7561e3c
+%autosetup -p1 -n zzzeek-mako-8e83c7561e3c
 
 %build
 export RHEL_ALLOW_PYTHON2_FOR_BUILD=1
@@ -186,6 +189,9 @@ export RHEL_ALLOW_PYTHON2_FOR_BUILD=1
 
 
 %changelog
+* Thu Nov 17 2022 David King <amigadave@amigadave.com> - 1.0.6-14
+- Fix CVE-2022-40023 (#2128977)
+
 * Wed Jul 11 2018 Petr Viktorin <pviktori@redhat.com> - 1.0.6-13
 - Disable the Python 2 subpackage again
   https://bugzilla.redhat.com/show_bug.cgi?id=1590397
