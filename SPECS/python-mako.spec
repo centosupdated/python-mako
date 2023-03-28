@@ -1,6 +1,6 @@
 Name: python-mako
 Version: 1.1.4
-Release: 5%{?dist}
+Release: 6%{?dist}
 BuildArch: noarch
 
 # Mostly MIT, but _ast_util.py is Python licensed.
@@ -9,6 +9,8 @@ License: (MIT and Python) and (BSD or GPLv2)
 Summary: Mako template library for Python
 URL: http://www.makotemplates.org/
 Source0: https://github.com/sqlalchemy/mako/archive/rel_%(echo %{version} | sed "s/\./_/g").tar.gz
+# https://bugzilla.redhat.com/show_bug.cgi?id=2133606
+Patch0:  python-mako-1.1.14-CVE-2022-40023.patch
 
 BuildRequires: python3-devel
 BuildRequires: python3-pytest
@@ -89,6 +91,9 @@ pytest-3
 
 
 %changelog
+* Thu Nov 17 2022 David King <amigadave@amigadave.com> - 1.1.4-6
+- Fix CVE-2022-40023 (#2133606)
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 1.1.4-5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
